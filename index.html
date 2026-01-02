@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>VERSEON PRIME | MASTER</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        :root { --neon: #00f2ff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-touch-callout: none; -webkit-user-select: none; }
+        body { background: #000; overflow: hidden; font-family: sans-serif; }
+        #hud { position: absolute; top: 0; width: 100%; padding: 50px 20px 20px; display: flex; justify-content: space-between; z-index: 1000; background: linear-gradient(to bottom, rgba(0,242,255,0.2), transparent); color: #fff; }
+        .stat-val { font-size: 12px; font-weight: 900; text-transform: uppercase; display: block; }
+        .stat-label { font-size: 8px; color: var(--neon); font-weight: bold; }
+        #realm { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at center, #001a33 0%, #000 100%); perspective: 1200px; }
+        #grid { position: absolute; width: 2500px; height: 2500px; background-color: #050505; transform: rotateX(60deg) rotateZ(45deg); background-image: linear-gradient(rgba(0,242,255,0.1) 2px, transparent 2px), linear-gradient(90deg, rgba(0,242,255,0.1) 2px, transparent 2px); background-size: 60px 60px; border: 4px solid var(--neon); }
+        #player { position: absolute; width: 80px; height: 120px; z-index: 500; display: flex; flex-direction: column; align-items: center; pointer-events: none; filter: drop-shadow(0 0 20px var(--p-color)); }
+        .hero-body { width: 60px; height: 90px; border: 3px solid #fff; border-radius: 15px; background: linear-gradient(135deg, var(--p-color), #000); }
+        .name-tag { background: rgba(0,0,0,0.85); border: 1px solid var(--p-color); padding: 4px 12px; border-radius: 5px; font-size: 10px; margin-top: 10px; font-weight: bold; color: #fff; }
+        #selector { position: absolute; bottom: 40px; width: 95%; left: 2.5%; background: rgba(0,0,0,0.9); padding: 15px; border-radius: 25px; border: 1px solid var(--neon); display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; z-index: 1000; }
+        .slot { width: 45px; height: 45px; border-radius: 50%; border: 2px solid transparent; }
+        .slot.active { border-color: #fff; transform: scale(1.2); box-shadow: 0 0 15px #fff; }
+    </style>
+</head>
+<body>
+    <div id="hud">
+        <div><span class="stat-label">STATUS</span><span class="stat-val">AUTHORIZED</span></div>
+        <div style="text-align:center;"><span class="stat-label">HERO</span><span class="stat-val" id="cur-hero">CHRONO VANGUARD</span></div>
+        <div style="text-align:right;"><span class="stat-label">REALM</span><span class="stat-val">POCKET 01</span></div>
+    </div>
+    <div id="realm"><div id="grid"></div><div id="player"><div class="hero-body"></div><div class="name-tag" id="tag">CHRONO VANGUARD</div></div></div>
+    <div id="selector"></div>
+    <script>
+        const heroes = [
+            {n:"Chrono Vanguard",c:"#ff8c00"},{n:"Architect Prime",c:"#00f2ff"},{n:"Digital Ghost",c:"#00ffaa"},{n:"Shadowflare Sirren",c:"#aa00ff"},
+            {n:"Pulse Jumper",c:"#00d4ff"},{n:"Aura Architect",c:"#ff007f"},{n:"Byte Bandit",c:"#4dff4d"},{n:"Evolved Void",c:"#333333"},
+            {n:"Red Blade",c:"#ff3333"},{n:"Ice Mage",c:"#88ccff"},{n:"Cyber Ninja",c:"#ccff00"},{n:"Dark Knight",c:"#6600cc"}
+        ];
+        const p = document.getElementById('player'), t = document.getElementById('tag'), hName = document.getElementById('cur-hero'), box = document.getElementById('selector');
+        heroes.forEach((h, i) => {
+            const s = document.createElement('div'); s.className = `slot ${i===0?'active':''}`; s.style.backgroundColor = h.c;
+            s.onclick = () => { document.querySelectorAll('.slot').forEach(el=>el.classList.remove('active')); s.classList.add('active'); p.style.setProperty('--p-color', h.c); t.innerText = h.n; hName.innerText = h.n; };
+            box.appendChild(s);
+        });
+        function move(e) { const x = e.touches ? e.touches[0].clientX : e.clientX, y = e.touches ? e.touches[0].clientY : e.clientY; p.style.left = (x - 40) + 'px'; p.style.top = (y - 80) + 'px'; }
+        document.addEventListener('mousemove', move); document.addEventListener('touchmove', (e) => { e.preventDefault(); move(e); }, { passive: false });
+        p.style.setProperty('--p-color', heroes[0].c);
+    </script>
+</body>
+</html>
